@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}{% endblock %} | Level Up PC</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topo">
+        <a class="logo" href="{% url 'index' %}">Level Up <span>PC</span></a>
+        <nav>
+            <a href="{% url 'quem_somos' %}">Quem Somos</a>
+            <a href="{% url 'produtos' %}">Produtos</a>
+            <a href="{% url 'contato' %}">Contato</a>
+            {% if user.is_authenticated %}
+                <a class="botao" href="{% url 'dashboard' %}">Dashboard</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="botao-contorno" type="submit">Sair</button>
+                </form>
+            {% else %}
+                <a class="botao" href="{% url 'login' %}">Entrar</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% for mensagem in messages %}
+            <p class="mensagem {{ mensagem.tags }}">{{ mensagem }}</p>
+        {% endfor %}
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>

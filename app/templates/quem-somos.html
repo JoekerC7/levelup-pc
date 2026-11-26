@@ -1,0 +1,24 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Quem Somos{% endblock %}
+
+{% block conteudo %}
+    <section class="cabecalho">
+        <h2>Quem Somos</h2>
+        <p>A Level Up PC vende periféricos e peças e também faz montagem e manutenção de computadores. Esta é a equipe da loja.</p>
+    </section>
+    <div class="grade grade-equipe">
+        {% for integrante in integrantes %}
+            <article class="cartao integrante">
+                {% if integrante.foto_url %}
+                    <img src="{{ integrante.foto_url }}" alt="{{ integrante.nome }}">
+                {% endif %}
+                <h3>{{ integrante.nome }}</h3>
+                <span class="selo">{{ integrante.cargo }}</span>
+                <p>{{ integrante.biografia }}</p>
+            </article>
+        {% empty %}
+            <p class="vazio">Nenhum integrante cadastrado.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

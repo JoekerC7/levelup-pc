@@ -1,0 +1,10 @@
+{% extends 'formulario.html' %}
+
+{% block titulo %}{% if servico %}Editar{% else %}Cadastrar{% endif %} Serviço{% endblock %}
+{% block eyebrow %}Gerenciamento{% endblock %}
+{% block cabecalho %}{% if servico %}Editar{% else %}Cadastrar{% endif %} Serviço{% endblock %}
+{% block subtitulo %}{% if servico %}Altere os dados do item.{% else %}Preencha os dados do novo item do catálogo.{% endif %}{% endblock %}
+{% block enctype %} enctype="multipart/form-data"{% endblock %}
+{% block secao %}Dados do item{% endblock %}
+{% block botao %}{% if servico %}Salvar Alterações{% else %}Cadastrar Serviço{% endif %}{% endblock %}
+{% block rodape %}<a class="botao-sec bloco" href="{% url 'servicos' %}">Cancelar</a>{% endblock %}

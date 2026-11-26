@@ -1,0 +1,12 @@
+{% extends 'formulario.html' %}
+
+{% block titulo %}Entrar{% endblock %}
+{% block eyebrow %}Área restrita{% endblock %}
+{% block cabecalho %}Entrar{% endblock %}
+{% block subtitulo %}Acesse sua conta para comprar e acompanhar seus pedidos.{% endblock %}
+{% block secao %}Sua conta{% endblock %}
+{% block extra %}<a class="link-direita" href="{% url 'password_reset' %}">Esqueceu sua senha?</a>{% endblock %}
+{% block botao %}Entrar{% endblock %}
+{% block rodape %}
+    <p class="rodape-cartao">Ainda não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></p>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Relatórios{% endblock %}
+
+{% block conteudo %}
+    <section class="miolo">
+        <div class="cabecalho">
+            <span class="eyebrow">Relatórios</span>
+            <h2>Resumo do catálogo</h2>
+            <p>Números dos produtos e serviços cadastrados.</p>
+        </div>
+
+        <div class="indicadores tres">
+            <div class="cartao"><span>Cadastrados</span><strong>{{ totais.total }}</strong></div>
+            <div class="cartao"><span>Ativos</span><strong>{{ grafico.situacao.0 }}</strong></div>
+            <div class="cartao"><span>Inativos</span><strong>{{ grafico.situacao.1 }}</strong></div>
+        </div>
+
+        <div class="grade">
+            <div class="cartao">
+                <h3>Itens por categoria</h3>
+                <canvas id="grafico-categorias"></canvas>
+            </div>
+            <div class="cartao">
+                <h3>Ativos e inativos</h3>
+                <canvas id="grafico-situacao"></canvas>
+            </div>
+        </div>
+        <p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+    </section>
+
+    {{ grafico|json_script:"dados-grafico" }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+        const dados = JSON.parse(document.getElementById("dados-grafico").textContent);
+        new Chart(document.getElementById("grafico-categorias"), {
+            type: "bar",
+            data: {
+                labels: dados.categorias,
+                datasets: [{ data: dados.quantidades, backgroundColor: "#7c5cff", borderRadius: 6 }],
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+            },
+        });
+        new Chart(document.getElementById("grafico-situacao"), {
+            type: "doughnut",
+            data: {
+                labels: ["Ativos", "Inativos"],
+                datasets: [{ data: dados.situacao, backgroundColor: ["#7c5cff", "#e0e2ee"] }],
+            },
+            options: { plugins: { legend: { position: "bottom" } } },
+        });
+    </script>
+{% endblock %}

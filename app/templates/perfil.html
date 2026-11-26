@@ -1,0 +1,15 @@
+{% extends 'formulario.html' %}
+
+{% block titulo %}Meu Perfil{% endblock %}
+{% block eyebrow %}Minha conta{% endblock %}
+{% block cabecalho %}Meu Perfil{% endblock %}
+{% block subtitulo %}Confira e atualize seus dados.{% endblock %}
+{% block secao %}Informações pessoais{% endblock %}
+{% block botao %}Salvar alterações{% endblock %}
+{% block rodape %}
+    <div class="rodape-cartao linha">
+        <span>Segurança da conta</span>
+        <a class="botao-sec" href="{% url 'alterar_senha' %}">Alterar senha</a>
+    </div>
+{% endblock %}
+{% block voltar %}<a href="{% url 'dashboard' %}">Voltar ao dashboard</a>{% endblock %}

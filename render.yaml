@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: levelup-pc
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn projeto.wsgi
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: admin@levelup.com
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false

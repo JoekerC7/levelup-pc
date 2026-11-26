@@ -1,0 +1,25 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block conteudo %}
+    <section class="miolo">
+        <div class="destaque">
+            <span class="eyebrow">Painel do usuário</span>
+            <h1>Olá, {{ user.first_name|default:user.username }}!</h1>
+            <p>Escolha uma das opções abaixo para continuar.</p>
+        </div>
+        <h2>Meu espaço</h2>
+        <p>Acesse seu perfil, seus pedidos e as áreas de gerenciamento da loja.</p>
+        <div class="grade">
+            {% for eyebrow, titulo, descricao, destino, acao in secoes %}
+                <a class="cartao atalho" href="{% url destino %}">
+                    <span class="eyebrow">{{ eyebrow }}</span>
+                    <h3>{{ titulo }}</h3>
+                    <p>{{ descricao }}</p>
+                    <strong>{{ acao }} →</strong>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

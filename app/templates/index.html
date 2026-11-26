@@ -1,0 +1,39 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+    <section class="miolo">
+        <div class="destaque">
+            <span class="eyebrow">Hardware e serviços para PC</span>
+            <h1>Peças, periféricos e montagem de PC gamer</h1>
+            <p>A Level Up PC vende hardware e cuida da montagem e da manutenção do seu computador.</p>
+            <a class="botao" href="{% url 'produtos' %}">Ver produtos</a>
+        </div>
+
+        <h2>O que a loja oferece</h2>
+        <div class="grade">
+            <article class="cartao">
+                <h3>Periféricos</h3>
+                <p>Teclados, mouses, headsets e mousepads para o seu setup.</p>
+            </article>
+            <article class="cartao">
+                <h3>Peças</h3>
+                <p>Memória, SSD, placa de vídeo e fonte para montar ou melhorar um PC.</p>
+            </article>
+            <article class="cartao">
+                <h3>Montagem</h3>
+                <p>Montamos o PC com as peças que você escolher e testamos antes de entregar.</p>
+            </article>
+            <article class="cartao">
+                <h3>Manutenção</h3>
+                <p>Limpeza interna, troca de pasta térmica e formatação com instalação de jogos.</p>
+            </article>
+        </div>
+
+        <div class="chamada">
+            <h3>Ficou com dúvida sobre compatibilidade?</h3>
+            <p>Escreva pela página de <a href="{% url 'contato' %}">contato</a> e a gente ajuda a escolher as peças.</p>
+        </div>
+    </section>
+{% endblock %}

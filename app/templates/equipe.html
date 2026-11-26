@@ -1,0 +1,45 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Equipe{% endblock %}
+
+{% block conteudo %}
+    <section class="miolo">
+        <div class="titulo-linha">
+            <div>
+                <span class="eyebrow">Gerenciamento</span>
+                <h2>Equipe</h2>
+                <p>Cadastre e edite os integrantes da equipe.</p>
+            </div>
+            <a class="botao" href="{% url 'novo_integrante' %}">Novo integrante</a>
+        </div>
+        <div class="cartao tabela-cartao">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Foto</th><th>Nome</th><th>Cargo</th><th>Biografia</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    {% for integrante in integrantes %}
+                        <tr>
+                            <td>{{ integrante.id }}</td>
+                            <td>{% if integrante.foto_url %}<img class="avatar" src="{{ integrante.foto_url }}" alt="{{ integrante.nome }}">{% endif %}</td>
+                            <td><strong>{{ integrante.nome }}</strong></td>
+                            <td>{{ integrante.cargo }}</td>
+                            <td>{{ integrante.biografia }}</td>
+                            <td class="acoes">
+                                <a class="botao-sec" href="{% url 'editar_integrante' integrante.id %}">Editar</a>
+                                <form method="post" action="{% url 'excluir_integrante' integrante.id %}" onsubmit="return confirm('Excluir este integrante?')">
+                                    {% csrf_token %}
+                                    <button class="botao-perigo" type="submit">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6" class="vazio">Nenhum integrante cadastrado.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p class="total">Total de integrantes: {{ integrantes|length }}</p>
+        </div>
+        <p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+    </section>
+{% endblock %}

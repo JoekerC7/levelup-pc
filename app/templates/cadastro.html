@@ -1,0 +1,11 @@
+{% extends 'formulario.html' %}
+
+{% block titulo %}Cadastro{% endblock %}
+{% block eyebrow %}Novo usuário{% endblock %}
+{% block cabecalho %}Criar conta{% endblock %}
+{% block subtitulo %}Preencha os dados abaixo para se cadastrar.{% endblock %}
+{% block secao %}Cadastro{% endblock %}
+{% block botao %}Criar conta{% endblock %}
+{% block rodape %}
+    <p class="rodape-cartao">Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+{% endblock %}

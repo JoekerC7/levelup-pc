@@ -1,0 +1,81 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Serviços{% endblock %}
+
+{% block conteudo %}
+    <section class="miolo">
+        <div class="titulo-linha">
+            <div>
+                <span class="eyebrow">Gerenciamento</span>
+                <h2>Serviços</h2>
+                <p>Cadastre e edite os produtos e serviços da loja.</p>
+            </div>
+            <a class="botao" href="{% url 'novo_servico' %}">Novo serviço</a>
+        </div>
+
+        <div class="indicadores">
+            <div class="cartao"><span>Total cadastrado</span><strong>{{ estatisticas.total }}</strong></div>
+            <div class="cartao"><span>Menor preço</span><strong>R$ {{ estatisticas.menor|default_if_none:0|floatformat:"2g" }}</strong></div>
+            <div class="cartao"><span>Maior preço</span><strong>R$ {{ estatisticas.maior|default_if_none:0|floatformat:"2g" }}</strong></div>
+            <div class="cartao"><span>Ativos</span><strong>{{ estatisticas.ativos }}</strong></div>
+        </div>
+
+        <form class="cartao filtros" method="get">
+            <h3>Filtros</h3>
+            <div class="busca">
+                <input type="search" name="q" value="{{ busca }}" placeholder="Buscar pelo nome">
+                <button class="botao" type="submit">Buscar</button>
+            </div>
+            <fieldset>
+                <legend>Filtrar por categoria</legend>
+                <label class="chip"><input type="radio" name="categoria" value="" {% if not categoria %}checked{% endif %}>Todas</label>
+                {% for item in categorias %}
+                    <label class="chip"><input type="radio" name="categoria" value="{{ item.id }}" {% if categoria == item.id|stringformat:"s" %}checked{% endif %}>{{ item.nome }}</label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>Filtrar por preço</legend>
+                <label class="chip"><input type="radio" name="faixa" value="" {% if not faixa %}checked{% endif %}>Todos</label>
+                {% for chave, item in faixas.items %}
+                    <label class="chip"><input type="radio" name="faixa" value="{{ chave }}" {% if faixa == chave %}checked{% endif %}>{{ item.0 }}</label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>Ordenar por</legend>
+                {% for chave, item in ordens.items %}
+                    <label class="chip"><input type="radio" name="ordem" value="{{ chave }}" {% if ordem == chave %}checked{% endif %}>{{ item.0 }}</label>
+                {% endfor %}
+                <a class="chip limpar" href="{% url 'servicos' %}">Limpar filtros</a>
+            </fieldset>
+        </form>
+
+        <div class="cartao tabela-cartao">
+            <table>
+                <thead>
+                    <tr><th>Imagem</th><th>Serviço</th><th>Categoria</th><th>Descrição</th><th>Preço</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    {% for servico in servicos %}
+                        <tr>
+                            <td>{% if servico.imagem %}<img class="miniatura" src="{{ servico.imagem.url }}" alt="{{ servico.nome }}">{% endif %}</td>
+                            <td>{{ servico.nome }}{% if not servico.ativo %} <span class="selo inativo">Inativo</span>{% endif %}</td>
+                            <td>{{ servico.categoria|default_if_none:"-" }}</td>
+                            <td>{{ servico.descricao|truncatechars:60 }}</td>
+                            <td><strong>R$ {{ servico.preco }}</strong></td>
+                            <td class="acoes">
+                                <a class="botao-sec" href="{% url 'editar_servico' servico.id %}">Editar</a>
+                                <form method="post" action="{% url 'excluir_servico' servico.id %}" onsubmit="return confirm('Excluir este serviço?')">
+                                    {% csrf_token %}
+                                    <button class="botao-perigo" type="submit">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6" class="vazio">Nenhum item encontrado.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+    </section>
+{% endblock %}

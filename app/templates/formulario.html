@@ -1,0 +1,18 @@
+{% extends 'template.html' %}
+
+{% block conteudo %}
+    <section class="cabecalho">
+        <span class="eyebrow">{% block eyebrow %}{% endblock %}</span>
+        <h2>{% block cabecalho %}{% endblock %}</h2>
+        <p>{% block subtitulo %}{% endblock %}</p>
+    </section>
+    <form class="cartao formulario" method="post"{% block enctype %}{% endblock %}>
+        {% csrf_token %}
+        <h3>{% block secao %}{% endblock %}</h3>
+        {{ form }}
+        {% block extra %}{% endblock %}
+        <button class="botao" type="submit">{% block botao %}Salvar{% endblock %}</button>
+        {% block rodape %}{% endblock %}
+    </form>
+    <p class="voltar">{% block voltar %}{% endblock %}</p>
+{% endblock %}

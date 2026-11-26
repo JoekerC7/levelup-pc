@@ -1,0 +1,45 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Contatos{% endblock %}
+
+{% block conteudo %}
+    <section class="miolo">
+        <div class="titulo-linha">
+            <div>
+                <span class="eyebrow">Gerenciamento</span>
+                <h2>Contatos</h2>
+                <p>Mensagens enviadas pelo formulário de contato.</p>
+            </div>
+            <div class="indicador">
+                <span>Total de contatos</span>
+                <strong>{{ contatos|length }}</strong>
+            </div>
+        </div>
+        <div class="cartao tabela-cartao">
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Mensagem</th><th>Ação</th></tr>
+                </thead>
+                <tbody>
+                    {% for contato in contatos %}
+                        <tr>
+                            <td>{{ contato.nome }}</td>
+                            <td>{{ contato.email }}</td>
+                            <td>{{ contato.telefone }}</td>
+                            <td>{{ contato.mensagem }}</td>
+                            <td>
+                                <form method="post" action="{% url 'excluir_contato' contato.id %}" onsubmit="return confirm('Excluir este contato?')">
+                                    {% csrf_token %}
+                                    <button class="botao-perigo" type="submit">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5" class="vazio">Nenhum contato recebido.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="voltar"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+    </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'formulario.html' %}
+
+{% block titulo %}{% if integrante %}Editar{% else %}Novo{% endif %} Integrante{% endblock %}
+{% block eyebrow %}Equipe{% endblock %}
+{% block cabecalho %}{% if integrante %}Editar{% else %}Novo{% endif %} Integrante{% endblock %}
+{% block subtitulo %}{% if integrante %}Altere os dados do integrante.{% else %}Informe os dados do novo integrante.{% endif %}{% endblock %}
+{% block secao %}Dados do integrante{% endblock %}
+{% block extra %}
+    {% if integrante.foto_url %}<img class="previa" src="{{ integrante.foto_url }}" alt="{{ integrante.nome }}">{% endif %}
+{% endblock %}
+{% block botao %}{% if integrante %}Salvar Alterações{% else %}Cadastrar Integrante{% endif %}{% endblock %}
+{% block rodape %}<a class="botao-sec bloco" href="{% url 'equipe' %}">Cancelar</a>{% endblock %}
